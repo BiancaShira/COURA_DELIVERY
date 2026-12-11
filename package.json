@@ -1,0 +1,18 @@
+{
+  "name": "coura-deliveries-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Coura Deliveries - Unified Single-Port Nairobi Courier Platform (Web, LAN, iOS & Android)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "run:oneport": "npm run build && npm start",
+    "dev": "concurrently -n API,WEB -c magenta,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "npm --prefix server run test",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
